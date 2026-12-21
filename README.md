@@ -58,6 +58,22 @@ Environment overrides:
 | `tests/` | Benchmark integrity, schema, blindness, and CLI tests |
 | `SHA256SUMS` | SHA-256 checksums of all frozen dataset files |
 
+## Citation
+
+If you find this work useful, please cite us as:
+
+```bibtex
+@misc{he2026refutotestingformalizedmathematics,
+      title={Refuto: Testing Formalized Mathematics by Interpretation},
+      author={Yifeng He and Xiaoyun Gong and Yinzhe Zhao and Jicheng Wang and Wenbo Chen and Hao Chen},
+      year={2026},
+      eprint={2612.29792},
+      archivePrefix={arXiv},
+      primaryClass={cs.PL},
+      url={https://arxiv.org/abs/2612.29792},
+}
+```
+
 ## License and Attribution
 
 Licensed under the Apache License, Version 2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
