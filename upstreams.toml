@@ -1,0 +1,30 @@
+# Pinned upstream releases for pae-labs/Errata.
+# Each table is referenced by a development manifest's `upstream` field.
+
+[openai-math]
+repository = "https://github.com/openai/math.git"
+commit = "adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+workspace = "openai-math-stage0"
+lean_dir = "lean"
+toolchain = "leanprover/lean4:v4.34.1"
+
+[ten-proofs]
+repository = "https://github.com/openai/ten-proofs.git"
+commit = "94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6"
+workspace = "ten-proofs"
+lean_dir = "."
+toolchain = "leanprover/lean4:v4.32.0"
+
+[formal-math-vp-vnp]
+repository = "https://github.com/anthropics/formal-math.git"
+commit = "11b6c7e3c927df2658f513b6b68ea7f8929c62c5"
+workspace = "formal-math"
+lean_dir = "vp-vnp"
+toolchain = "leanprover/lean4:v4.33.1"
+
+[formal-math-zeta23]
+repository = "https://github.com/anthropics/formal-math.git"
+commit = "11b6c7e3c927df2658f513b6b68ea7f8929c62c5"
+workspace = "formal-math"
+lean_dir = "zeta23"
+toolchain = "leanprover/lean4:v4.33.0-rc2"

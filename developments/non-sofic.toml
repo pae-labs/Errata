@@ -1,0 +1,148 @@
+upstream = "ten-proofs"
+
+[claim]
+source = "Ten Advances in Mathematics and Theoretical Computer Science (OpenAI, updated August 6, 2026), https://cdn.openai.com/pdf/ten-proofs-oai.pdf, Chapter 3 \"Nonsofic groups exist\": Section 1 (Theorem 1.1 and the definition in words) and the opening of Section 2 (d_H and sofic approximations)"
+reading = """
+For a nonempty finite set Y and p, q in Sym(Y), d_H(p, q) is the fraction of
+points z with p z ≠ q z. A countable group H is sofic if there are maps
+p_n : H → Sym(Y_n) with p_n(1) = 1, d_H(p_n(g h), p_n(g) p_n(h)) → 0 for all
+g, h, and d_H(p_n(g), 1) → 1 for g ≠ 1. The paper has no ε; one finite stage is
+read as: products from a finite set F are wrong on a fraction below ε and
+non-identity elements of F move a fraction above 1 − ε."""
+
+[solution]
+module = "NonSoficGroup"
+declaration = "SoficGroups.SourceTopLevelCompressionFinal.exists_finitelyPresented_nonsofic_group"
+comparator_config = "ComparatorChallenges/D_NonSoficGroup.json"
+
+[evidence]
+file = "stage0/NonSofic.lean"
+namespace = "Refuto.Stage0.NonSofic"
+imports = ["ComparatorChallenges.D_NonSoficGroup"]
+match = [
+  "hamming_self", "hamming_one_swap_fin2", "hamming_swap_one_fin3", "hamming_threeCycles",
+  "swapModel_goodOn_half", "swapModel_not_goodOn_quarter",
+  "trivialModel_goodOn_identity", "trivialModel_not_goodOn", "cycleModel_not_goodOn",
+  "natS3_goodOn_half", "invS3_not_goodOn",
+  "sofic_unit", "sofic_zmod2", "sofic_perm3", "sofic_int", "finitelyPresented_sofic_int",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["ComparatorChallenges/D_NonSoficGroup.lean"]
+
+[[mutation.edit]]
+id = "distance-not-normalized"
+sed = 's|  (hammingDist (fun y => p y) (fun y => q y) : ℝ) / Fintype.card Y|  (hammingDist (fun y => p y) (fun y => q y) : ℝ)|'
+instance_false = true
+reason = "hamming_swap_one_fin3: the transposition on three points is at distance 2 instead of 2/3"
+instance = "hamming_swap_one_fin3"
+proof = "stage0/mutants/non-sofic/distance-not-normalized.lean"
+
+[[mutation.edit]]
+id = "identity-must-move"
+sed = 's/  separated : ∀ g ∈ F, g ≠ 1 →/  separated : ∀ g ∈ F,/'
+instance_false = true
+reason = "sofic_unit and trivialModel_goodOn_identity: the identity moves no point, so no model is good on {1}"
+instance = "trivialModel_goodOn_identity"
+proof = "stage0/mutants/non-sofic/identity-must-move.lean"
+
+[[mutation.edit]]
+id = "separation-threshold-epsilon"
+sed = 's/    1 - ε < normalizedHamming (M.action g) 1/    ε < normalizedHamming (M.action g) 1/'
+instance_false = true
+reason = "swapModel_not_goodOn_quarter: moving 2/3 of the points is enough at ε = 1/4"
+instance = "swapModel_not_goodOn_quarter"
+proof = "stage0/mutants/non-sofic/separation-threshold-epsilon.lean"
+
+[[mutation.edit]]
+id = "product-reversed"
+sed = 's/normalizedHamming (M.action (g \* h)) (M.action g \* M.action h) < ε/normalizedHamming (M.action (g * h)) (M.action h * M.action g) < ε/'
+instance_false = true
+reason = "natS3_goodOn_half and invS3_not_goodOn: the natural action of the symmetric group on three letters stops being good and the inverse model becomes good"
+instance = "natS3_goodOn_half"
+proof = "stage0/mutants/non-sofic/product-reversed.lean"
+
+[[mutation.edit]]
+id = "epsilon-not-positive"
+sed = 's/  approximation : ∀ (F : Finset G) (ε : ℝ), 0 < ε → ε < 1 →/  approximation : ∀ (F : Finset G) (ε : ℝ), ε < 1 →/'
+instance_false = true
+reason = "sofic_unit: at ε = 0 and F = {1} no distance is below ε"
+instance = "sofic_unit"
+proof = "stage0/mutants/non-sofic/epsilon-not-positive.lean"
+
+[[mutation.edit]]
+id = "every-model"
+sed = 's/    ∃ M : PermutationModel G, GoodOn M F ε/    ∀ M : PermutationModel G, GoodOn M F ε/'
+instance_false = true
+reason = "sofic_zmod2: the trivial model of the group with two elements is not good on {gen} (trivialModel_not_goodOn)"
+instance = "sofic_zmod2"
+proof = "stage0/mutants/non-sofic/every-model.lean"
+
+[[mutation.edit]]
+id = "multiplicative-nonstrict"
+sed = 's/normalizedHamming (M.action (g \* h)) (M.action g \* M.action h) < ε/normalizedHamming (M.action (g * h)) (M.action g * M.action h) ≤ ε/'
+instance_false = false
+reason = "every product defect in the instances is 0 or 1 and every ε is 1/2 or 1/4; for Sofic the edit is equivalent because ε ranges over all of (0, 1)"
+
+[[mutation.edit]]
+id = "separation-nonstrict"
+sed = 's/    1 - ε < normalizedHamming (M.action g) 1/    1 - ε ≤ normalizedHamming (M.action g) 1/'
+instance_false = false
+reason = "no instance has a moved fraction equal to 1 − ε (the paper's limits do not fix strictness); for Sofic the edit is equivalent because ε ranges over all of (0, 1)"
+
+# The near-miss test: drop one field of a structure the target statement
+# uses, recompile the upstream proof with it gone, and list the declarations
+# that stop checking. `judgement` and `reason` are made by hand: is the target
+# theorem false for the wider class (`refuted`), is the class the same
+# (`same-class`), or does the theorem hold for the wider class (`holds`)? The
+# proof file backs the judgement in Lean: against the edited definitions for
+# `refuted`; for `holds`, against the challenge file with the same field
+# dropped, from the upstream theorem. `Sofic` enters the target negated, so a
+# weaker `Sofic` makes the target stronger. The data fields `size` and
+# `action` are not dropped: the other fields are stated in terms of them.
+[nearmiss]
+file = "NonSoficGroup.lean"
+namespace = "SoficGroups"
+
+[[nearmiss.drop]]
+id = "size-pos"
+field = "size_pos"
+sed = '/^  size_pos : 0 < size$/d'
+judgement = "holds"
+reason = "a model with no points moves no point of any element, so it is good on F only when F holds no element other than 1, where the one-point model is good too: the edited Sofic is Sofic"
+proof = "stage0/nearmiss/non-sofic/size-pos.lean"
+
+[[nearmiss.drop]]
+id = "map-one"
+field = "map_one"
+sed = '/^  map_one : action 1 = 1$/d'
+judgement = "holds"
+reason = "a model good on insert 1 F with ε / 2 lets 1 act within ε / 2 of the identity, and letting it act as the identity gives a model good on F with ε: the edited Sofic is Sofic"
+proof = "stage0/nearmiss/non-sofic/map-one.lean"
+
+[[nearmiss.drop]]
+id = "multiplicative"
+field = "multiplicative"
+sed = '/^  multiplicative : ∀ g ∈ F, ∀ h ∈ F,$/,+1d'
+judgement = "refuted"
+reason = "on two points, let 1 act as the identity and every other element as the swap: every group is sofic in the edited sense"
+proof = "stage0/nearmiss/non-sofic/multiplicative.lean"
+
+[[nearmiss.drop]]
+id = "separated"
+field = "separated"
+sed = '/^  separated : ∀ g ∈ F, g ≠ 1 →$/,+1d'
+judgement = "refuted"
+reason = "the one-point model gets every product right: every group is sofic in the edited sense"
+proof = "stage0/nearmiss/non-sofic/separated.lean"
+
+[[nearmiss.drop]]
+id = "approximation"
+field = "approximation"
+sed = '/^  approximation : ∀ (F : Finset G) (ε : ℝ), 0 < ε → ε < 1 →$/,+1d'
+judgement = "refuted"
+reason = "Sofic has no field left, so every group is sofic in the edited sense"
+proof = "stage0/nearmiss/non-sofic/approximation.lean"

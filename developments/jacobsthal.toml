@@ -1,0 +1,103 @@
+upstream = "openai-math"
+
+[claim]
+source = "A quadratic bound for Jacobsthal's function (OpenAI, September 25, 2026), introduction"
+manuscript = "preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf"
+reading = """
+For a positive integer n, j(n) is the least positive integer m such that every
+interval of m consecutive integers contains an integer coprime to n, and
+h(k) = sup { j(n) : n ≥ 1, ω(n) ≤ k } with ω(n) the number of distinct prime
+divisors of n and ω(1) = 0. The target checked here is the quadratic bound
+h(k) ≪ k²; the preprint's main theorem has a further (log log 3k)² saving,
+which upstream states in a separate declaration."""
+
+[solution]
+module = "OAI.NumberTheory.Jacobsthal.Main"
+declaration = "OAI.Erdos970.Erdos970Final.erdos_970_quadratic"
+comparator_config = "ComparatorChallenges/Jacobsthal.json"
+
+[evidence]
+file = "stage0/Jacobsthal.lean"
+namespace = "Refuto.Stage0.Jacobsthal"
+imports = ["OAI.NumberTheory.Jacobsthal.Model"]
+match = [
+  "bound_zero_one", "not_bound_zero_zero", "bound_zero_iff",
+  "bound_one_two", "not_bound_one_one", "bound_one_iff",
+  "bound_two_four", "not_bound_two_three", "bound_two_iff",
+  "not_bound_three_five", "not_bound_four_nine",
+  "quadratic_iff_nat",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["OAI/NumberTheory/Jacobsthal/Model.lean"]
+
+[[mutation.edit]]
+id = "zero-modulus-allowed"
+sed = 's/  ∀ n : ℕ, 0 < n → n.primeFactors.card ≤ k →/  ∀ n : ℕ, n.primeFactors.card ≤ k →/'
+instance_false = true
+reason = "n = 0 has no prime factor and only ±1 is coprime to it, so no m is a bound and bound_zero_one fails"
+instance = "bound_zero_one"
+proof = "stage0/mutants/jacobsthal/zero-modulus-allowed.lean"
+
+[[mutation.edit]]
+id = "modulus-above-one"
+sed = 's/  ∀ n : ℕ, 0 < n → n.primeFactors.card ≤ k →/  ∀ n : ℕ, 1 < n → n.primeFactors.card ≤ k →/'
+instance_false = true
+reason = "no n > 1 has zero prime factors, so 0 becomes a bound for k = 0 and not_bound_zero_zero fails"
+instance = "not_bound_zero_zero"
+proof = "stage0/mutants/jacobsthal/modulus-above-one.lean"
+
+[[mutation.edit]]
+id = "fewer-prime-factors"
+sed = 's/n.primeFactors.card ≤ k →/n.primeFactors.card < k →/'
+instance_false = true
+reason = "k = 1 then allows n = 1 only, so 1 becomes a bound and not_bound_one_one fails"
+instance = "not_bound_one_one"
+proof = "stage0/mutants/jacobsthal/fewer-prime-factors.lean"
+
+[[mutation.edit]]
+id = "interval-one-longer"
+sed = 's/∃ i : ℕ, i < m ∧/∃ i : ℕ, i ≤ m ∧/'
+instance_false = true
+reason = "the interval a, …, a + m has m + 1 integers, so not_bound_zero_zero fails"
+instance = "not_bound_zero_zero"
+proof = "stage0/mutants/jacobsthal/interval-one-longer.lean"
+
+[[mutation.edit]]
+id = "product-instead-of-shift"
+sed = 's/(a + i).natAbs.Coprime n/(a * i).natAbs.Coprime n/'
+instance_false = true
+reason = "for n = 2 and a = 2 the integers 0 and 2 are both even, so bound_one_two fails"
+instance = "bound_one_two"
+proof = "stage0/mutants/jacobsthal/product-instead-of-shift.lean"
+
+[[mutation.edit]]
+id = "negatives-truncated"
+sed = 's/(a + i).natAbs.Coprime n/(a + i).toNat.Coprime n/'
+instance_false = true
+reason = "negative integers all become 0, which is not coprime to 2, so bound_one_two fails at a = -5"
+instance = "bound_one_two"
+proof = "stage0/mutants/jacobsthal/negatives-truncated.lean"
+
+[[mutation.edit]]
+id = "coprime-to-k"
+sed = 's/(a + i).natAbs.Coprime n/(a + i).natAbs.Coprime k/'
+instance_false = true
+reason = "for k = 0 only ±1 is coprime to 0, so bound_zero_one fails at a = 5"
+instance = "bound_zero_one"
+proof = "stage0/mutants/jacobsthal/coprime-to-k.lean"
+
+[[mutation.edit]]
+id = "factors-with-multiplicity"
+sed = 's/n.primeFactors.card ≤ k →/n.primeFactorsList.length ≤ k →/'
+instance_false = false
+reason = "equivalent: j(n) depends only on the distinct primes of n, and a squarefree n has as many prime factors with multiplicity as without"
+
+[[mutation.edit]]
+id = "cubic-bound"
+sed = 's/(m : ℝ) ≤ C \* (k : ℝ) ^ 2/(m : ℝ) ≤ C * (k : ℝ) ^ 3/'
+instance_false = false
+reason = "the statement becomes weaker, and quadratic_iff_nat stays true as long as h(k) = O(k²), which is the theorem itself; only its proof stops working"

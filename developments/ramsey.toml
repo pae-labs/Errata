@@ -1,0 +1,94 @@
+upstream = "ten-proofs"
+
+[claim]
+source = "Ten Advances in Mathematics and Theoretical Computer Science (OpenAI), https://cdn.openai.com/pdf/ten-proofs-oai.pdf, chapter 9 \"Super-exponential lower bounds for R(3, …, 3)\", abstract and section 1 (printed pages 229–230)"
+reading = """
+R_k(3) is the least integer N such that every colouring of the edges of K_N
+with k colours contains a monochromatic triangle: three vertices whose three
+edges have one colour. A colouring need not use every colour. The manuscript
+states its theorem for k ≥ 2; read literally at k = 0 the definition gives
+R_0(3) = 2, since K_1 has the empty colouring and K_2 has none."""
+
+[solution]
+module = "MulticolorTriangleRamsey"
+declaration = "ErdosProblems.MulticolourTriangleRamsey.erdos_problem_183_explicit"
+comparator_config = "ComparatorChallenges/I_MulticolorTriangleRamsey.json"
+
+[evidence]
+file = "stage0/Ramsey.lean"
+namespace = "Refuto.Stage0.Ramsey"
+imports = ["ComparatorChallenges.I_MulticolorTriangleRamsey"]
+match = [
+  "triangleFree_iff_no_monochromatic_triangle",
+  "mono3_not_triangleFree", "mixed3_triangleFree", "pentagon_triangleFree",
+  "not_forces_one_zero", "forces_two_zero", "ramsey_zero",
+  "not_forces_two_one", "forces_three_one", "ramsey_one",
+  "not_forces_five_two", "forces_six_two", "ramsey_two",
+  "not_forces_sixteen_three", "forces_seventeen_three", "ramsey_three",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["ComparatorChallenges/I_MulticolorTriangleRamsey.lean"]
+
+[[mutation.edit]]
+id = "clique-size-four"
+sed = 's/CliqueFree 3/CliqueFree 4/'
+instance_false = true
+reason = "forces_three_one: the one-colour triangle has no monochromatic K_4, so R_1 becomes 4"
+instance = "forces_three_one"
+proof = "stage0/mutants/ramsey/clique-size-four.lean"
+
+[[mutation.edit]]
+id = "some-colour-class"
+sed = 's/∀ colour : Fin k,/∃ colour : Fin k,/'
+instance_false = true
+reason = "mono3_not_triangleFree: the unused colour 1 has an empty class, which has no triangle"
+instance = "mono3_not_triangleFree"
+proof = "stage0/mutants/ramsey/some-colour-class.lean"
+
+[[mutation.edit]]
+id = "complement-class"
+sed = 's/(C.labelGraph colour).CliqueFree 3/(C.labelGraph colour)ᶜ.CliqueFree 3/'
+instance_false = true
+reason = "forces_three_one: the complement of the only colour class of K_3 is empty; with two colours the edit changes nothing"
+instance = "forces_three_one"
+proof = "stage0/mutants/ramsey/complement-class.lean"
+
+[[mutation.edit]]
+id = "some-colouring"
+sed = 's/  ∀ C : SimpleGraph.TopEdgeLabeling/  ∃ C : SimpleGraph.TopEdgeLabeling/'
+instance_false = true
+reason = "not_forces_five_two: the one-colour colouring of K_5 has a monochromatic triangle"
+instance = "not_forces_five_two"
+proof = "stage0/mutants/ramsey/some-colouring.lean"
+
+[[mutation.edit]]
+id = "one-more-colour"
+sed = 's/(Fin n) (Fin k), ¬ TriangleFree C/(Fin n) (Fin (k + 1)), ¬ TriangleFree C/'
+instance_false = true
+reason = "forces_three_one: with a second colour the triangle K_3 can avoid being monochromatic"
+instance = "forces_three_one"
+proof = "stage0/mutants/ramsey/one-more-colour.lean"
+
+[[mutation.edit]]
+id = "negation-as-implication"
+sed = 's/, ¬ TriangleFree C/, TriangleFree C → False/'
+instance_false = false
+reason = "the same proposition written without the negation sign"
+
+[[mutation.edit]]
+id = "infimum-to-supremum"
+sed = 's/  sInf {n : ℕ | Forces/  sSup {n : ℕ | Forces/'
+instance_false = true
+reason = "ramsey_one: the supremum of the forcing sizes is not 3; it is at least 4 if the set is bounded and 0 if it is not"
+instance = "ramsey_one"
+proof = "stage0/mutants/ramsey/infimum-to-supremum.lean"
+
+[[mutation.edit]]
+id = "infimum-from-two"
+sed = 's/  sInf {n : ℕ | Forces/  sInf {n : ℕ | 2 ≤ n ∧ Forces/'
+instance_false = false
+reason = "equivalent: K_0 and K_1 have no edge and never force a triangle; only the proofs stop applying"

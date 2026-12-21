@@ -1,0 +1,97 @@
+upstream = "openai-math"
+
+[claim]
+source = "Quantitative Superexponential Bounds for van der Waerden Numbers (OpenAI, September 23, 2026), introduction, first paragraph"
+manuscript = "preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf"
+reading = """
+For positive integers r and k, W_r(k) is the least positive integer N such
+that every map {1, …, N} → {1, …, r} is constant on some progression
+a, a+d, …, a+(k-1)d with a, d ≥ 1 and a+(k-1)d ≤ N. So r counts colours, k
+counts terms, the difference is positive, and W_r(k) is the first length that
+forces a progression: W_r(1) = 1, W_r(2) = r + 1, W_1(k) = k, W_2(3) = 9."""
+
+[solution]
+module = "OAI.Combinatorics.ProgressionColoring.Main"
+declaration = "OAI.QuantitativeVanDerWaerden.uniform_lower_bound"
+comparator_config = "ComparatorChallenges/QuantitativeVanDerWaerden.json"
+
+[evidence]
+file = "stage0/VanDerWaerden.lean"
+namespace = "Refuto.Stage0.VanDerWaerden"
+imports = ["OAI.Combinatorics.ProgressionColoring.Model"]
+match = [
+  "c8_monoAP_step_four", "c8_monoAP_pair", "c8_not_monoAP_consecutive",
+  "c8_hasMonoAP_nine", "c8_not_hasMonoAP_eight",
+  "not_isRamsey_two_three_eight", "isRamsey_two_three_nine", "W_two_three",
+  "W_length_one", "W_length_two", "W_one_colour",
+  "W_length_zero", "W_zero_colours", "isRamsey_zero_colours_zero",
+  "W_eq_zero_iff", "sInf_infinite_colours",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["OAI/Combinatorics/ProgressionColoring/Model.lean"]
+
+[[mutation.edit]]
+id = "zero-difference"
+sed = 's/∃ a d, 0 < d ∧ a + /∃ a d, a + /'
+instance_false = true
+reason = "a constant progression with d = 0 now counts, so c8_not_hasMonoAP_eight is false"
+instance = "c8_not_hasMonoAP_eight"
+proof = "stage0/mutants/van-der-waerden/zero-difference.lean"
+
+[[mutation.edit]]
+id = "last-term-one-further"
+sed = 's/(k - 1) \* d < N/k * d < N/'
+instance_false = true
+reason = "0, 4, 8 would need position 12, so c8_hasMonoAP_nine is false; W r 1 becomes 2 for r ≥ 1"
+instance = "c8_hasMonoAP_nine"
+proof = "stage0/mutants/van-der-waerden/last-term-one-further.lean"
+
+[[mutation.edit]]
+id = "interval-closed"
+sed = 's/(k - 1) \* d < N/(k - 1) * d ≤ N/'
+instance_false = true
+reason = "position 8 joins the interval of length 8, so c8_not_hasMonoAP_eight is false and W_two_three becomes 8"
+instance = "c8_not_hasMonoAP_eight"
+proof = "stage0/mutants/van-der-waerden/interval-closed.lean"
+
+[[mutation.edit]]
+id = "one-extra-term"
+sed = 's/∀ j < k, c (a + j \* d)/∀ j ≤ k, c (a + j * d)/'
+instance_false = true
+reason = "a two-term progression now reads three positions; 0, 1, 2 are coloured 0, 0, 1, so c8_monoAP_pair is false"
+instance = "c8_monoAP_pair"
+proof = "stage0/mutants/van-der-waerden/one-extra-term.lean"
+
+[[mutation.edit]]
+id = "no-positivity"
+sed = 's/{N : ℕ | 0 < N ∧ IsRamsey/{N : ℕ | IsRamsey/'
+instance_false = true
+reason = "W_zero_colours becomes 0; for r ≥ 1 the edit is equivalent, so only this out-of-range instance sees it"
+instance = "W_zero_colours"
+proof = "stage0/mutants/van-der-waerden/no-positivity.lean"
+
+[[mutation.edit]]
+id = "colours-one-more"
+sed = 's/IsRamsey (Fin r) k N/IsRamsey (Fin (r + 1)) k N/'
+instance_false = true
+reason = "W r 2 becomes r + 2, so W_length_two is false"
+instance = "W_length_two"
+proof = "stage0/mutants/van-der-waerden/colours-one-more.lean"
+
+[[mutation.edit]]
+id = "arguments-swapped"
+sed = 's/IsRamsey (Fin r) k N/IsRamsey (Fin k) r N/'
+instance_false = true
+reason = "W 2 3 becomes the three-colour, two-term number 4, so W_two_three is false"
+instance = "W_two_three"
+proof = "stage0/mutants/van-der-waerden/arguments-swapped.lean"
+
+[[mutation.edit]]
+id = "subtraction-free"
+sed = 's/a + (k - 1) \* d < N/a + k * d < N + d/'
+instance_false = false
+reason = "equivalent to the original for k ≥ 1; at k = 0 the value of W is still 1"

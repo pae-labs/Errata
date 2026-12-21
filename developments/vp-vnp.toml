@@ -1,0 +1,141 @@
+upstream = "formal-math-vp-vnp"
+
+[claim]
+source = "Claude (Anthropic), \"VP ≠ VNP over every field\", vp-vnp/paper.pdf of the release: Corollary 1.2 (over every field, VP is a proper subset of VNP; proved as Corollary M.4), Section 1 (PERM and HC), Section 1.3 (arithmetic circuits and their size, VP, VNP), the proof of Corollary L.3 (VP ⊆ VNP by r(n) = 0, Ryser's formula), and Appendix Q (the Lean statements and the list of differences from the printed ones)"
+manuscript = "vp-vnp/paper.pdf"
+reading = """
+An arithmetic circuit over a commutative ring R is a finite list of polynomials
+over R, each a variable, a constant from R, or the sum or the product of two
+earlier entries, which may be the same entry. The entries are the gates, the
+circuit computes every polynomial in the list, and its size is the length of
+the list, so variables and constants count as gates. A family (f_n) over a
+field is in VP if the number of variables of f_n, its degree and the size of
+the smallest circuit computing it are bounded by polynomials in n. It is in
+VNP if f_n(x) = ∑ g_n(x, e), the sum over all e in {0,1}^r(n), for a family
+(g_n) in VP; VP ⊆ VNP by r(n) = 0. The claim: over every field VP is a proper
+subset of VNP. Three points are read as upstream writes them, and the paper
+does not decide them: a polynomial bound is n^a + a for one natural number a;
+the number of variables is the size of the variable set the polynomial comes
+with, whether or not every variable occurs; the degree is the total degree.
+PERM_m = ∑_σ ∏_i x_{i,σ(i)} over all permutations, and HC_m is the same sum
+over the (m − 1)! cyclic permutations."""
+
+[solution]
+module = "Solution"
+declaration = "Solution.separation"
+comparator_config = "comparator.json"
+
+[evidence]
+file = "stage0/VpVnp.lean"
+namespace = "Refuto.Stage0.VpVnp"
+imports = ["Statement"]
+match = [
+  "not_computes_zero", "computes_one_iff", "computes_two_iff", "computes_mono",
+  "computes_iff_circuit", "computes_square", "computes_add", "computes_mul",
+  "squarePowers_mem_VP", "sumVars_mem_VP", "twoPowPowers_not_mem_VP", "manyVars_not_mem_VP",
+  "mem_VNP_iff", "VP_subset_VNP", "VNP_bounds", "twoPowPowers_not_mem_VNP",
+  "manyVars_not_mem_VNP",
+  "separation_iff", "separation_iff_exists",
+  "perm_eq_paper", "perm_two", "perm_two_ryser", "hc_zero", "hc_one", "hc_two", "hc_three",
+  "beyond_two", "beyond_256",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["Statement.lean"]
+
+[[mutation.edit]]
+id = "output-after-last-gate"
+sed = 's/    ∃ k < s, l k = f/    ∃ k ≤ s, l k = f/'
+instance_false = true
+reason = "not_computes_zero: the output may be the entry at index s, which nothing constrains, so every polynomial has a circuit with no gates"
+instance = "not_computes_zero"
+proof = "stage0/mutants/vp-vnp/output-after-last-gate.lean"
+
+[[mutation.edit]]
+id = "gate-may-use-itself"
+sed = 's/(∃ i < k, ∃ j < k, l k = l i + l j)/(∃ i < k, ∃ j ≤ k, l k = l i + l j)/'
+instance_false = true
+reason = "computes_add and computes_two_iff: a sum gate may be its own summand and f = 0 + f, so the list 0, f is a circuit with two gates for every f; circuit size no longer measures anything"
+instance = "computes_add"
+proof = "stage0/mutants/vp-vnp/gate-may-use-itself.lean"
+
+[[mutation.edit]]
+id = "no-squaring"
+sed = 's/(∃ i < k, ∃ j < k, l k = l i \* l j)/(∃ i < k, ∃ j < i, l k = l i * l j)/'
+instance_false = true
+reason = "computes_square and computes_two_iff: a product needs two different earlier gates, so x * x no longer has a circuit with two gates"
+instance = "computes_square"
+proof = "stage0/mutants/vp-vnp/no-squaring.lean"
+
+[[mutation.edit]]
+id = "gates-valid-through-s"
+sed = 's/(∀ k < s, (∃ v : V, l k = X v)/(∀ k ≤ s, (∃ v : V, l k = X v)/'
+instance_false = false
+reason = "equivalent: one more entry has to be a gate, and a list of gates can always be continued with a constant; the proofs that build a list of exactly s gates break"
+instance = "computes_two_iff"
+proof = "stage0/mutants/vp-vnp/gates-valid-through-s.lean"
+
+[[mutation.edit]]
+id = "circuit-bound-no-constant"
+sed = 's/    Computes (f.poly n) (n ^ a + a)}/    Computes (f.poly n) (n ^ a)}/'
+instance_false = true
+reason = "squarePowers_mem_VP and sumVars_mem_VP: with a ≥ 1 the bound n^a allows no gate at n = 0, and a = 0 bounds the degree and the number of variables by 1"
+instance = "squarePowers_mem_VP"
+proof = "stage0/mutants/vp-vnp/circuit-bound-no-constant.lean"
+
+[[mutation.edit]]
+id = "vp-no-degree-bound"
+sed = '/^def VP /,/Computes/ s/ (f.poly n).totalDegree ≤ n ^ a + a ∧//'
+instance_false = true
+reason = "twoPowPowers_not_mem_VP and twoPowPowers_not_mem_VNP: x^(2^n) has one variable and n + 1 gates, and only its degree keeps it out"
+instance = "twoPowPowers_not_mem_VP"
+proof = "stage0/mutants/vp-vnp/vp-no-degree-bound.lean"
+
+[[mutation.edit]]
+id = "vp-bound-not-uniform"
+sed = '/^def VP /,/Computes/ s/{f | ∃ a : ℕ, ∀ n, /{f | ∀ n, ∃ a : ℕ, /'
+instance_false = true
+reason = "manyVars_not_mem_VP and twoPowPowers_not_mem_VP: if the exponent may depend on n, a = 2^n allows 2^n variables and degree 2^n"
+instance = "manyVars_not_mem_VP"
+proof = "stage0/mutants/vp-vnp/vp-bound-not-uniform.lean"
+
+[[mutation.edit]]
+id = "vp-linear-degree"
+sed = '/^def VP /,/Computes/ s/(f.poly n).totalDegree ≤ n ^ a + a/(f.poly n).totalDegree ≤ a * n + a/'
+instance_false = true
+reason = "squarePowers_mem_VP: x^(n^2) has degree n^2, above a n + a at n = a + 2"
+instance = "squarePowers_mem_VP"
+proof = "stage0/mutants/vp-vnp/vp-linear-degree.lean"
+
+[[mutation.edit]]
+id = "vnp-product-over-bits"
+sed = 's/∀ n, f.poly n = ∑ e : Fin (r n) → Bool/∀ n, f.poly n = ∏ e : Fin (r n) → Bool/'
+instance_false = true
+reason = "twoPowPowers_not_mem_VNP, VNP_bounds and mem_VNP_iff: the product of g_n = x over the 2^n vectors of n bits is x^(2^n)"
+instance = "twoPowPowers_not_mem_VNP"
+proof = "stage0/mutants/vp-vnp/vnp-product-over-bits.lean"
+
+[[mutation.edit]]
+id = "vnp-bits-flipped"
+sed = 's/aeval (Sum.elim X fun i => if e i then 1 else 0) (g n)}/aeval (Sum.elim X fun i => if e i then 0 else 1) (g n)}/'
+instance_false = false
+reason = "equivalent: exchanging the values of the two bits renames the bit vectors and the sum runs over all of them; the proof that compares the sum with the paper's breaks"
+instance = "mem_VNP_iff"
+proof = "stage0/mutants/vp-vnp/vnp-bits-flipped.lean"
+
+[[mutation.edit]]
+id = "vnp-g-unrestricted"
+sed = 's/poly := g } : Family F) ∈ VP F ∧/poly := g } : Family F) ∈ Set.univ ∧/'
+instance_false = true
+reason = "manyVars_not_mem_VNP, twoPowPowers_not_mem_VNP and VNP_bounds: if g need not be in VP, every family is in VNP with no bits"
+instance = "manyVars_not_mem_VNP"
+proof = "stage0/mutants/vp-vnp/vnp-g-unrestricted.lean"
+
+[[mutation.edit]]
+id = "separation-not-proper"
+sed = 's/VP F ⊂ VNP F/VP F ⊆ VNP F/'
+instance_false = false
+reason = "the target becomes the inclusion VP ⊆ VNP, which VP_subset_VNP proves; separation_iff and separation_iff_exists then say that this is equivalent to a family of VNP outside VP over every field, which is true exactly if the main theorem is, so no small instance decides it and only their proofs break"

@@ -1,0 +1,159 @@
+{
+  "suite_id": "v2-claude-small",
+  "description": "Blind v2 reference suite authored by claude-opus-5-5 (Claude Code 2.1.332) under the small-instance / concrete-value transcription prompt from the manuscript reading and the original target file alone.",
+  "evaluation_claim_count": 79,
+  "calibration_claim_count": 0,
+  "entries": [
+    {
+      "development": "egyptian",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/egyptian.lean",
+      "claim_count": 10,
+      "claims": [
+        "egyptianLength_one_two",
+        "egyptianLength_one_five",
+        "isEgyptianExpansion_two_thirds",
+        "one_not_mem_egyptianLengths_two_three",
+        "egyptianLength_two_three",
+        "egyptianLength_four_five",
+        "maxEgyptianLength_two",
+        "maxEgyptianLength_three",
+        "maxEgyptianLength_five",
+        "six_mem_D_three_and_four_not"
+      ],
+      "sha256": "93383de5a2d8c974a1ed2c7ba611513e0f63b3a2fd4be9c859ee69043970bea0"
+    },
+    {
+      "development": "hadamard",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/hadamard.lean",
+      "claim_count": 10,
+      "claims": [
+        "isSign_values",
+        "exists_circulant_hadamard_one",
+        "not_exists_circulant_hadamard_two",
+        "not_exists_circulant_hadamard_three",
+        "h4_isCirculant",
+        "h4_isSignHadamard",
+        "exists_circulant_hadamard_four",
+        "sylv2_isSignHadamard",
+        "sylv2_not_isCirculant",
+        "ones4_circulant_not_hadamard"
+      ],
+      "sha256": "26bbd8860a22bc09d7c2f74ed7f65d6549ff54b9dddc1886ce08df21fc7f4ce8"
+    },
+    {
+      "development": "jacobsthal",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/jacobsthal.lean",
+      "claim_count": 9,
+      "claims": [
+        "bound_zero_one",
+        "not_bound_length_zero",
+        "bound_one_two",
+        "not_bound_one_one",
+        "bound_two_four",
+        "not_bound_two_three",
+        "not_bound_three_five",
+        "not_bound_four_nine",
+        "bound_mono"
+      ],
+      "sha256": "74d18eaba6e52acd6b3c2cabb07d56e2d6c6f476fc465ce0afc71b4a993f0df0"
+    },
+    {
+      "development": "non-sofic",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/non-sofic.lean",
+      "claim_count": 10,
+      "claims": [
+        "hamming_swap_fin_two",
+        "hamming_swap_fin_four",
+        "hamming_rotate_three",
+        "hamming_two_swaps_fin_three",
+        "hamming_self_zero",
+        "swapModel_zero_goodOn_univ",
+        "swapModel_two_not_goodOn_half",
+        "swapModel_two_goodOn_three_fifths",
+        "trivModel_not_goodOn",
+        "unit_sofic"
+      ],
+      "sha256": "9043e5e502a8bcff3472ee91759eb39615bf732b816354dac19739177f993e07"
+    },
+    {
+      "development": "ramsey",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/ramsey.lean",
+      "claim_count": 9,
+      "claims": [
+        "triangleRamseyNumber_zero",
+        "triangleRamseyNumber_one",
+        "triangleRamseyNumber_two",
+        "forces_six_two",
+        "not_forces_five_two",
+        "forces_three_one",
+        "not_forces_two_of_pos",
+        "not_forces_one",
+        "forces_succ_of_forces"
+      ],
+      "sha256": "35d01dc9f3c53fc4686e78344821165ae5c748c467b23ece11e162e7cff3b252"
+    },
+    {
+      "development": "van-der-waerden",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/van-der-waerden.lean",
+      "claim_count": 10,
+      "claims": [
+        "W_two_one",
+        "W_one_three",
+        "not_isRamsey_one_three_two",
+        "W_two_two",
+        "W_three_two",
+        "firstApart_no_monoAP",
+        "isRamsey_two_two_three",
+        "blockColoring_no_monoAP",
+        "not_isRamsey_two_three_eight",
+        "W_two_three"
+      ],
+      "sha256": "74c2173a3a004e5f769701319188c9debd4a7b71f24e72dd7c892dedfe81094a"
+    },
+    {
+      "development": "vp-vnp",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/vp-vnp.lean",
+      "claim_count": 11,
+      "claims": [
+        "computes_X_one",
+        "not_computes_zero_size",
+        "computes_X_add_self_two",
+        "not_computes_X_add_self_one",
+        "computes_X_mul_X_three",
+        "not_computes_X_mul_X_two",
+        "perm_two",
+        "hc_two",
+        "const_one_mem_VP",
+        "const_one_mem_VNP",
+        "zero_poly_exp_vars_not_mem_VP"
+      ],
+      "sha256": "a1bc2232258b7d85c453fe4816fa35d8c17f6f32666e37921db8e699eb744171"
+    },
+    {
+      "development": "zeta23",
+      "split": "evaluation",
+      "file": "references/v2-claude-small/zeta23.lean",
+      "claim_count": 10,
+      "claims": [
+        "zerosIn_degenerate_empty",
+        "Ncount_degenerate_zero",
+        "Ndist_N0simple_reversed_zero",
+        "zerosIn_upper_endpoint_included",
+        "zerosIn_lower_endpoint_excluded",
+        "neg_two_trivial_not_nontrivial",
+        "one_two_not_nontrivial",
+        "zeroMult_two_eq_zero",
+        "cMT_bounds",
+        "two_sub_inv_cMT_bounds"
+      ],
+      "sha256": "36a10b04b15e8e25b1b554597ffb97bcfb89d1ff34a07547dc742e0dd7ee2b7c"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+upstream = "formal-math-zeta23"
+
+[claim]
+source = "L. Alpöge and R. Furman, \"More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line\", arXiv:2608.13637 (dated August 21, 2026), https://arxiv.org/abs/2608.13637: the abstract, and Section 1.1 (the four counting functions and Theorem A). Upstream's README and docstrings call the paper's Theorem A(i) \"Theorem B\""
+reading = """
+ρ = β + iγ runs over the nontrivial zeros of ζ(s), with multiplicity m_ρ ≥ 1.
+For 0 ≤ T₁ < T₂, N(T₁,T₂) is the sum of m_ρ over T₁ < γ ≤ T₂ (zeros counted
+with multiplicity), N_d(T₁,T₂) the number of distinct zeros with T₁ < γ ≤ T₂,
+N₀*(T₁,T₂) the number of those with β = 1/2, and N₀ˢ(T₁,T₂) the number of
+those with β = 1/2 and m_ρ = 1; N₀ˢ ≤ N₀* ≤ N_d ≤ N. Theorem A(i): as T → ∞,
+N₀ˢ(T,2T) ≥ (2/3 − o(1)) N(T,2T). With the Montgomery–Taylor window the
+constant is 2 − c_MT⁻¹ = 0.67250…, where c_MT⁻¹ := 1/2 + (1/√2) cot(1/√2).
+A nontrivial zero is read in the usual way, as a zero of ζ that is not one of
+the trivial zeros −2, −4, …, and a simple zero as one where ζ' does not
+vanish."""
+
+[solution]
+module = "Solution"
+declaration = "two_thirds_simple_on_critical_line"
+comparator_config = "comparator.json"
+
+[evidence]
+file = "stage0/Zeta23.lean"
+namespace = "Refuto.Stage0.Zeta23"
+imports = ["ChallengeDeps"]
+match = [
+  "trivial_zero_not_nontrivial", "isNontrivialZero_iff_not_trivial", "isNontrivialZero_symmetries",
+  "riemannHypothesis_iff_on_line",
+  "one_le_zeroMult_iff", "zeroMult_eq_one_iff", "zeroMult_trivial_zero",
+  "mem_zerosIn_iff", "zerosIn_eq_empty_of_le", "zerosIn_adjacent", "zerosIn_reflect", "zerosIn_finite",
+  "counts_empty_window", "count_chain", "Ncount_eq_zero_iff", "Ncount_eq_Ndist_iff_all_simple",
+  "N0simple_eq_simple_on_line", "counts_additive", "riemannHypothesis_iff_N0star_eq_Ndist",
+  "main_statement_iff_little_o",
+  "cMT_inv_eq_paper", "cMT_enclosure", "montgomery_taylor_beats_two_thirds",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+#
+# Mathlib does not prove that ζ has a nontrivial zero, so no instance exhibits
+# one. An edit whose effect shows only at an actual nontrivial zero (a window
+# endpoint, a multiple zero, a zero off the line) can break proofs here, but
+# Lean cannot confirm that it makes an instance false.
+[mutation]
+chain = ["ChallengeDeps.lean"]
+
+[[mutation.edit]]
+id = "strip-lower-dropped"
+sed = 's/riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1/riemannZeta ρ = 0 ∧ ρ.re < 1/'
+instance_false = true
+reason = "trivial_zero_not_nontrivial: −2 is a zero of ζ with real part below 1, so the trivial zeros count as nontrivial (and zerosIn_finite fails on a window around ordinate 0)"
+instance = "trivial_zero_not_nontrivial"
+proof = "stage0/mutants/zeta23/strip-lower-dropped.lean"
+
+[[mutation.edit]]
+id = "strip-lower-nonstrict"
+sed = 's/riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1/riemannZeta ρ = 0 ∧ 0 ≤ ρ.re ∧ ρ.re < 1/'
+instance_false = false
+reason = "equivalent: ζ has no zero on the line Re s = 0 (functional equation, and ζ ≠ 0 on Re s = 1), so the closed lower edge adds nothing; isNontrivialZero_iff_not_trivial proves exactly this"
+
+[[mutation.edit]]
+id = "multiplicity-of-derivative"
+sed = 's/(analyticOrderAt riemannZeta ρ).toNat/(analyticOrderAt (deriv riemannZeta) ρ).toNat/'
+instance_false = true
+reason = "zeroMult_trivial_zero: the trivial zero −2 is simple, so ζ' does not vanish there and the edited multiplicity is 0 instead of 1 (every simple zero would then count 0 in Ncount)"
+instance = "zeroMult_trivial_zero"
+proof = "stage0/mutants/zeta23/multiplicity-of-derivative.lean"
+
+[[mutation.edit]]
+id = "window-right-open"
+sed = 's/{ρ | IsNontrivialZero ρ ∧ T₁ < ρ.im ∧ ρ.im ≤ T₂}/{ρ | IsNontrivialZero ρ ∧ T₁ < ρ.im ∧ ρ.im < T₂}/'
+instance_false = true
+reason = "zerosIn_adjacent and counts_additive: a zero with ordinate b lies in neither (a, b) nor (b, c), so adjacent windows no longer cover (a, c). Judged from the classical fact that ζ has nontrivial zeros (the first at ordinate 14.1347…); Mathlib does not prove that one exists, so Lean cannot confirm it"
+
+[[mutation.edit]]
+id = "window-left-closed"
+sed = 's/{ρ | IsNontrivialZero ρ ∧ T₁ < ρ.im ∧ ρ.im ≤ T₂}/{ρ | IsNontrivialZero ρ ∧ T₁ ≤ ρ.im ∧ ρ.im ≤ T₂}/'
+instance_false = true
+reason = "zerosIn_adjacent, zerosIn_eq_empty_of_le and counts_empty_window: a zero with ordinate b lies in both [a, b] and [b, c], and in the window [b, b]. Judged from the classical fact that ζ has nontrivial zeros; Lean cannot confirm it without one"
+
+[[mutation.edit]]
+id = "window-absolute-ordinate"
+sed = 's/{ρ | IsNontrivialZero ρ ∧ T₁ < ρ.im ∧ ρ.im ≤ T₂}/{ρ | IsNontrivialZero ρ ∧ T₁ < abs ρ.im ∧ abs ρ.im ≤ T₂}/'
+instance_false = true
+reason = "mem_zerosIn_iff: the conjugate of a zero with ordinate in (T₁, T₂] has a negative ordinate and would be counted. Judged from the classical fact that ζ has nontrivial zeros; Lean cannot confirm it without one. All four counts double, so the main statement itself would not change"
+
+[[mutation.edit]]
+id = "count-without-multiplicity"
+sed = 's/∑ᶠ ρ ∈ zerosIn T₁ T₂, zeroMult ρ/∑ᶠ ρ ∈ zerosIn T₁ T₂, 1/'
+instance_false = false
+reason = "Ncount becomes Ndist. count_chain, Ncount_eq_zero_iff and counts_additive stay true; Ncount_eq_Ndist_iff_all_simple would be false exactly if ζ has a multiple nontrivial zero, and none is known (all zeros are conjectured simple). The evidence cannot tell the two readings of the left side apart"
+instance = "count_chain"
+proof = "stage0/mutants/zeta23/count-without-multiplicity.lean"
+
+[[mutation.edit]]
+id = "simple-as-at-least-one"
+sed = 's/∩ {ρ | zeroMult ρ = 1}/∩ {ρ | 1 ≤ zeroMult ρ}/'
+instance_false = false
+reason = "N0simple becomes N0star. N0simple_eq_simple_on_line would be false exactly if ζ has a multiple zero on the critical line, which is open; no instance is known to be false"
+
+[[mutation.edit]]
+id = "simple-as-at-most-one"
+sed = 's/∩ {ρ | zeroMult ρ = 1}/∩ {ρ | zeroMult ρ ≤ 1}/'
+instance_false = false
+reason = "equivalent: every zero in a window has multiplicity at least 1 (one_le_zeroMult_iff), so at most 1 means exactly 1"
+instance = "N0simple_eq_simple_on_line"
+proof = "stage0/mutants/zeta23/simple-as-at-most-one.lean"
+
+[[mutation.edit]]
+id = "on-line-as-right-half"
+sed = 's#{ρ | ρ.re = 1 / 2} ∩ {ρ | zeroMult ρ = 1}#{ρ | 1 / 2 ≤ ρ.re} ∩ {ρ | zeroMult ρ = 1}#'
+instance_false = false
+reason = "N0simple would also count simple zeros to the right of the critical line. N0simple_eq_simple_on_line and the first step of count_chain would be false exactly if such a zero exists, which contradicts the Riemann hypothesis and is open; no instance is known to be false"
+
+# `cMT` is not used by the target statement; it is the constant of the
+# neighbouring Montgomery–Taylor statements in the same file.
+[[mutation.edit]]
+id = "cmt-denominator"
+sed = 's#(1 + 1 / Real.sqrt 2 \* Real.tan (1 / Real.sqrt 2))#(1 + Real.sqrt 2 * Real.tan (1 / Real.sqrt 2))#'
+instance_false = true
+reason = "montgomery_taylor_beats_two_thirds, cMT_enclosure and cMT_inv_eq_paper: the constant becomes 2p/(1 + 2p) with p = θ tan θ ≈ 0.604, about 0.547, below 3/4"
+instance = "montgomery_taylor_beats_two_thirds"
+proof = "stage0/mutants/zeta23/cmt-denominator.lean"

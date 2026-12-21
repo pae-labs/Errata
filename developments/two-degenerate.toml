@@ -1,0 +1,95 @@
+upstream = "ten-proofs"
+
+[claim]
+source = "Ten Advances in Mathematics and Theoretical Computer Science (OpenAI), chapter 10 \"Counterexamples to the Compactness and Degeneracy Conjectures for Extremal Numbers\": section 1.2 and Theorem 1.2 (PDF pages 241-242), section 6 for the layered graph (PDF page 249); https://cdn.openai.com/pdf/ten-proofs-oai.pdf as downloaded on 2026-11-24. The PDF is not part of the upstream checkout."
+reading = """
+"A graph H is r-degenerate if every nonempty subgraph of H has a vertex of
+degree at most r": every nonempty vertex set s has a vertex with at most r
+neighbours inside s. Erdős conjectured that every fixed bipartite r-degenerate
+H has ex(n, H) = O(n^(2 - 1/r)), ex(n, H) being the most edges of an n-vertex
+graph with no subgraph H; Theorem 1.2 refutes this at r = 2."""
+
+[solution]
+module = "CompactnessAndDegeneracy"
+declaration = "TwoDegenerateGraphs.twoDegenerateExtremalCounterexample"
+comparator_config = "ComparatorChallenges/J_TwoDegenerateGraphs.json"
+
+[evidence]
+file = "stage0/TwoDegenerate.lean"
+namespace = "Refuto.Stage0.TwoDegenerate"
+imports = ["ComparatorChallenges.J_TwoDegenerateGraphs"]
+match = [
+  "star_within_univ", "star_within_pair",
+  "empty_degenerate_zero", "edgeless_degenerate_zero", "edge_not_degenerate_zero",
+  "star_degenerate_one", "c4_not_degenerate_one", "c4_twoDegenerate",
+  "k4pendant_not_twoDegenerate", "k33_not_twoDegenerate", "k33_degenerate_three",
+  "layer_twoDegenerate", "layer_not_degenerate_one",
+  "isDegenerate_iff_subgraph",
+  "conjecture_two_degenerate", "counterexample_refutes_conjecture",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["ComparatorChallenges/J_TwoDegenerateGraphs.lean"]
+
+[[mutation.edit]]
+id = "le-to-lt"
+sed = 's/(neighborsWithin G s v).card ≤ r/(neighborsWithin G s v).card < r/'
+instance_false = true
+reason = "edgeless_degenerate_zero: no vertex has fewer than 0 neighbours"
+instance = "edgeless_degenerate_zero"
+proof = "stage0/mutants/two-degenerate/le-to-lt.lean"
+
+[[mutation.edit]]
+id = "all-vertices"
+sed = 's/    ∃ v ∈ s, (neighborsWithin G s v).card/    ∀ v ∈ s, (neighborsWithin G s v).card/'
+instance_false = true
+reason = "star_degenerate_one: the centre of the star has three neighbours"
+instance = "star_degenerate_one"
+proof = "stage0/mutants/two-degenerate/all-vertices.lean"
+
+[[mutation.edit]]
+id = "some-subset"
+sed = 's/  ∀ s : Finset V, s.Nonempty →/  ∃ s : Finset V, s.Nonempty ∧/'
+instance_false = true
+reason = "k4pendant_not_twoDegenerate: the pendant vertex alone is a set with a vertex of degree 0"
+instance = "k4pendant_not_twoDegenerate"
+proof = "stage0/mutants/two-degenerate/some-subset.lean"
+
+[[mutation.edit]]
+id = "empty-subset-counted"
+sed = 's/  ∀ s : Finset V, s.Nonempty →/  ∀ s : Finset V, True →/'
+instance_false = true
+reason = "edgeless_degenerate_zero: the empty set has no vertex, so no graph is degenerate"
+instance = "edgeless_degenerate_zero"
+proof = "stage0/mutants/two-degenerate/empty-subset-counted.lean"
+
+[[mutation.edit]]
+id = "closed-neighbourhood"
+sed = 's/  exact s.filter (G.Adj v)/  exact s.filter (fun w => G.Adj v w ∨ w = v)/'
+instance_false = true
+reason = "star_within_pair: the centre counts itself and the value becomes {0, 1}"
+instance = "star_within_pair"
+proof = "stage0/mutants/two-degenerate/closed-neighbourhood.lean"
+
+[[mutation.edit]]
+id = "two-means-three"
+sed = 's/^  IsDegenerate 2 G/  IsDegenerate 3 G/'
+instance_false = true
+reason = "k33_not_twoDegenerate: K_{3,3} is 3-degenerate (k33_degenerate_three)"
+instance = "k33_not_twoDegenerate"
+proof = "stage0/mutants/two-degenerate/two-means-three.lean"
+
+[[mutation.edit]]
+id = "conjecture-from-two"
+sed = 's/    0 < r → H.IsBipartite → IsDegenerate r H →/    1 < r → H.IsBipartite → IsDegenerate r H →/'
+instance_false = false
+reason = "the instances use the conjecture at r = 2 only; the dropped case r = 1 (forests) is a true bound, so no instance can see it"
+
+[[mutation.edit]]
+id = "natural-division"
+sed = 's#- 1 / (r : ℝ))#- ((1 / r : ℕ) : ℝ))#'
+instance_false = false
+reason = "the exponent becomes 2 for r ≥ 2 and the proof of conjecture_two_degenerate breaks; the instance is false only if the upstream theorem itself is granted"

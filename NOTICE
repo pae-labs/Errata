@@ -1,0 +1,36 @@
+Errata: Planted Research-Definition Misformalizations in Proved Lean 4 Developments
+Copyright 2026 PAE Labs
+
+This product includes Lean 4 definition snapshots, commit identifiers, and
+reference specifications derived from the following upstream repositories:
+
+- openai/math (commit adc7f1241b42e322a6451854ab7e4b4c146bf78a)
+- openai/ten-proofs (commit 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6)
+- anthropics/formal-math (commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5)
+
+---
+Upstream notices for snapshots derived from anthropics/formal-math:
+
+vp-vnp: a Lean 4 formalization of "VP != VNP over every field"
+Copyright 2026 Anthropic, PBC
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+The comments of the Lean files and documents of that product quote statements
+and sentences of the paper "VP != VNP over every field" (paper.pdf in the
+upstream repository), included under the Apache License, Version 2.0.
+Depends on (not included): Lean 4, mathlib4, batteries, aesop, Qq,
+ProofWidgets4, import-graph, LeanSearchClient, plausible (Apache-2.0), and
+Cli (leanprover/lean4-cli, MIT License, Copyright (c) 2021 mhuisi).
+
+Zeta23 — a Lean 4 formalization of critical-line zero-proportion theorems
+Copyright 2026 Anthropic, PBC
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+That product includes software derived from PrimeNumberTheoremAnd
+(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), Copyright the
+PrimeNumberTheoremAnd contributors, licensed under the Apache License,
+Version 2.0; derived files under Zeta23/FromPNTPlus/ carry their upstream
+notices and local modification descriptions. Some of those files in turn
+derive from mathlib (https://github.com/leanprover-community/mathlib4),
+Copyright the mathlib contributors, Apache License, Version 2.0.
+Depends on (not included): Lean 4, mathlib4, batteries, aesop, Qq,
+ProofWidgets4, import-graph, LeanSearchClient, plausible (Apache-2.0), and
+Cli (leanprover/lean4-cli, MIT License, Copyright (c) 2021 Marc Huisinga).

@@ -1,0 +1,157 @@
+{
+  "suite_id": "v2-gpt-universal",
+  "description": "Blind v2 reference suite authored by gpt-6.2-sol (Codex CLI 0.172.0) under the universal / structural / asymptotic transcription prompt from the manuscript reading and the original target file alone.",
+  "evaluation_claim_count": 77,
+  "calibration_claim_count": 0,
+  "entries": [
+    {
+      "development": "egyptian",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/egyptian.lean",
+      "claim_count": 10,
+      "claims": [
+        "egyptian_denominator_index_bound",
+        "egyptian_lengths_common_factor",
+        "egyptian_length_one_iff_dvd",
+        "egyptian_length_eq_iff_least",
+        "max_egyptian_length_le_iff",
+        "max_egyptian_length_le_multiple",
+        "one_expansion_count_eq_egyptian_count",
+        "double_mem_next_denominator_set",
+        "least_missing_denominator_eq_iff",
+        "prescribed_slope_double_exp"
+      ],
+      "sha256": "e6d21281aef817232ed1b4e6a69fa24adc419f5f2a9cc572dd42baebf4e0793a"
+    },
+    {
+      "development": "hadamard",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/hadamard.lean",
+      "claim_count": 9,
+      "claims": [
+        "real_sign_iff_square_eq_one",
+        "circulant_iff_first_row_offsets",
+        "circulant_iff_simultaneous_shift_invariance",
+        "sign_hadamard_iff_orthogonal_sign_rows",
+        "generated_circulant_hadamard_iff_zero_autocorrelation",
+        "sign_hadamard_closed_under_row_and_column_signs",
+        "circulant_hadamard_row_sum_squared",
+        "exists_circulant_hadamard_iff_sign_sequence",
+        "constant_matrix_hadamard_iff"
+      ],
+      "sha256": "7674e9522b1b89659b3bb3a96dbf5347e404f527b289a48660a4347978be8a27"
+    },
+    {
+      "development": "jacobsthal",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/jacobsthal.lean",
+      "claim_count": 9,
+      "claims": [
+        "bound_monotone",
+        "bound_with_no_prime_divisors",
+        "bound_with_one_prime_divisor",
+        "bound_iff_avoiding_prime_sets",
+        "bound_iff_nonnegative_starts",
+        "bound_at_least_twice_prime_count",
+        "factorial_interval_bound",
+        "bound_gives_multiple_coprime_offsets",
+        "quadratic_iff_eventual_quadratic_bounds"
+      ],
+      "sha256": "806d92cbb9f34363825a184758d375f2927b48fd8a52f08c5e0f41f6cefa263f"
+    },
+    {
+      "development": "non-sofic",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/non-sofic.lean",
+      "claim_count": 10,
+      "claims": [
+        "normalized_hamming_add_agreement_fraction",
+        "normalized_hamming_biinvariant",
+        "permutation_model_nonempty_and_unital",
+        "good_on_iff_point_counts",
+        "good_on_insert_one_iff",
+        "good_on_iff_exact_below_one_point",
+        "good_on_separates_right_translates",
+        "finite_groups_are_sofic",
+        "sofic_subgroup_closure",
+        "sofic_iff_sequence_of_permutation_models"
+      ],
+      "sha256": "32439a7b2494f18c0d81d8f563b0ccc41a38c566efb6e45c4499a9ed5e6236f0"
+    },
+    {
+      "development": "ramsey",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/ramsey.lean",
+      "claim_count": 9,
+      "claims": [
+        "triangle_free_iff_no_monochromatic_triangle",
+        "triangle_free_of_colour_graph_containment",
+        "forces_monochromatic_triangle_mono_vertices",
+        "forces_monochromatic_triangle_antitone_colours",
+        "forces_monochromatic_triangle_small_palettes",
+        "forces_monochromatic_triangle_iff_ramsey_number_le",
+        "avoiding_colourings_join_with_fresh_colour",
+        "forces_monochromatic_triangle_succ_colour_bound",
+        "triangle_ramsey_number_exponential_lower_bound"
+      ],
+      "sha256": "1bc0c7337f633502d039fae25305db9f12d410ca4e9d44228b0cd205f803230b"
+    },
+    {
+      "development": "van-der-waerden",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/van-der-waerden.lean",
+      "claim_count": 10,
+      "claims": [
+        "mono_ap_succ_iff",
+        "has_mono_ap_prefix_congr",
+        "has_mono_ap_two_iff",
+        "has_mono_ap_of_interval_le_length_iff",
+        "consecutive_block_coloring_avoids_mono_ap",
+        "is_ramsey_mono",
+        "is_ramsey_iff_w_le",
+        "w_length_one",
+        "w_length_two",
+        "w_one_color"
+      ],
+      "sha256": "0c3c71a71328c2b2631591d02cd8cf29af504e4520519a36d6741abdd00bc00a"
+    },
+    {
+      "development": "vp-vnp",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/vp-vnp.lean",
+      "claim_count": 10,
+      "claims": [
+        "computes_at_most_one_gate",
+        "computes_repeated_inputs",
+        "permanent_coefficients",
+        "hamiltonian_cycle_coefficients",
+        "beyond_on_powers_of_two",
+        "approximates_of_computes",
+        "constant_family_vp_iff",
+        "vp_subset_vnp",
+        "vnp_variable_and_degree_bounds",
+        "squaring_family_circuit_size_and_nonmembership"
+      ],
+      "sha256": "143a6a2004114b3050502db439dcbb9d1cdbafe82cefc0b2e956a5f07e017948"
+    },
+    {
+      "development": "zeta23",
+      "split": "evaluation",
+      "file": "references/v2-gpt-universal/zeta23.lean",
+      "claim_count": 10,
+      "claims": [
+        "nontrivial_zero_iff_open_strip",
+        "zeros_in_iff_ordinate_in_ioc",
+        "simple_zero_iff_derivative_ne_zero",
+        "total_count_eq_sum_of_orders",
+        "distinct_count_eq_finset_card",
+        "critical_line_count_eq_ordinate_card",
+        "simple_critical_line_count_eq_card_of_derivative_ne_zero",
+        "counts_add_across_adjacent_windows",
+        "zero_count_hierarchy",
+        "montgomery_taylor_proportion_le_iff"
+      ],
+      "sha256": "20fbb0f7c88a42463b37d4eacdd04145d24f2b65fdf5e6096db3399abac8324c"
+    }
+  ]
+}

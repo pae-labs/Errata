@@ -1,0 +1,160 @@
+{
+  "suite_id": "v2-gpt-small",
+  "description": "Blind v2 reference suite authored by gpt-6.2-sol (Codex CLI 0.172.0) under the small-instance / concrete-value transcription prompt from the manuscript reading and the original target file alone.",
+  "evaluation_claim_count": 80,
+  "calibration_claim_count": 0,
+  "entries": [
+    {
+      "development": "egyptian",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/egyptian.lean",
+      "claim_count": 10,
+      "claims": [
+        "egyptian_expansion_checks_order",
+        "one_half_has_two_admissible_lengths",
+        "small_minimum_egyptian_lengths",
+        "max_egyptian_length_three",
+        "one_expansions_check_singleton_and_repetition",
+        "first_three_unity_expansion_counts",
+        "three_term_unity_denominators",
+        "three_term_missing_denominator_membership",
+        "first_missing_denominators_at_two_and_three",
+        "prescribed_slope_at_three"
+      ],
+      "sha256": "62754a480e39d6f7dd66648773b1e998dccb0c31458ae65c17c3337c1126da9c"
+    },
+    {
+      "development": "hadamard",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/hadamard.lean",
+      "claim_count": 10,
+      "claims": [
+        "real_sign_examples",
+        "cyclic_three_is_circulant",
+        "triangular_signs_three_is_not_circulant",
+        "hadamard_two_is_noncirculant",
+        "twice_identity_four_is_not_sign_hadamard",
+        "all_ones_two_is_not_sign_hadamard",
+        "cyclic_hadamard_four_is_circulant_and_sign_hadamard",
+        "exists_real_circulant_hadamard_one",
+        "no_real_circulant_hadamard_two",
+        "exists_real_circulant_hadamard_four"
+      ],
+      "sha256": "da4688c99b78af02a9c99f52ee5ed71bc921fe6e7d2bfb85c183aaf3e893f72b"
+    },
+    {
+      "development": "jacobsthal",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/jacobsthal.lean",
+      "claim_count": 10,
+      "claims": [
+        "jacobsthal_bound_zero_one",
+        "jacobsthal_not_bound_one_one",
+        "jacobsthal_bound_one_two",
+        "jacobsthal_not_bound_two_three",
+        "jacobsthal_bound_two_four",
+        "jacobsthal_not_bound_three_five",
+        "jacobsthal_bound_three_six",
+        "jacobsthal_not_bound_four_nine",
+        "jacobsthal_bound_four_ten",
+        "jacobsthal_not_bound_five_thirteen"
+      ],
+      "sha256": "0d9d1e4a5b587fa9f309d7da31dce6c6158149d47cf5b42e258ac3736c69af3a"
+    },
+    {
+      "development": "non-sofic",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/non-sofic.lean",
+      "claim_count": 10,
+      "claims": [
+        "hamming_one_point_identity",
+        "hamming_transposition_on_three",
+        "hamming_transposition_and_cycle",
+        "hamming_disjoint_transpositions_on_four",
+        "good_on_identity_singleton",
+        "good_on_adjacent_transpositions",
+        "not_good_on_at_separation_boundary",
+        "not_good_on_with_mixed_product_defect",
+        "not_good_on_at_product_boundary",
+        "good_on_above_product_boundary"
+      ],
+      "sha256": "88575acc97181c9d7034b092cdc83aa8c0018ee24c0d2b347880863a830fd198"
+    },
+    {
+      "development": "ramsey",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/ramsey.lean",
+      "claim_count": 10,
+      "claims": [
+        "zero_colour_forcing_boundary",
+        "one_colour_forcing_boundary",
+        "two_one_split_is_triangle_free",
+        "three_vertices_do_not_force_with_four_colours",
+        "triangle_in_any_colour_violates_triangle_freeness",
+        "pentagon_colouring_is_triangle_free",
+        "six_vertices_force_with_two_colours",
+        "zero_colour_ramsey_number",
+        "one_colour_ramsey_number",
+        "two_colour_ramsey_number"
+      ],
+      "sha256": "b71a6c0d28f880b6a13c1701cf652fe479b13b92f1b923de72b396641eca7550"
+    },
+    {
+      "development": "van-der-waerden",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/van-der-waerden.lean",
+      "claim_count": 10,
+      "claims": [
+        "mono_ap_singleton_at_zero",
+        "mono_ap_three_terms_with_step_two",
+        "mono_ap_checks_the_third_term",
+        "paired_colouring_avoids_three_terms_at_eight",
+        "paired_colouring_has_three_terms_at_nine",
+        "two_colours_force_a_pair_at_three",
+        "w_four_colours_one_term",
+        "w_three_colours_two_terms",
+        "w_one_colour_four_terms",
+        "w_two_colours_three_terms"
+      ],
+      "sha256": "0e083d4bdf94fd0188c7d96d5bcdbdc74e81200a79d8155d0ffb94db4b2577cd"
+    },
+    {
+      "development": "vp-vnp",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/vp-vnp.lean",
+      "claim_count": 10,
+      "claims": [
+        "negative_constant_gate_threshold",
+        "x_plus_one_gate_threshold",
+        "fourth_power_gate_threshold",
+        "perm_two_expansion",
+        "hc_two_expansion",
+        "hc_three_expansion",
+        "beyond_two_gate_threshold",
+        "x_plus_one_approximation_threshold",
+        "three_variable_family_in_vp_and_vp_bar",
+        "three_variable_family_in_vnp"
+      ],
+      "sha256": "ccc1ed805d67a4c2923b4ce5d808770c8a6bf8103e2357413dff0eaa8b37318d"
+    },
+    {
+      "development": "zeta23",
+      "split": "evaluation",
+      "file": "references/v2-gpt-small/zeta23.lean",
+      "claim_count": 10,
+      "claims": [
+        "trivial_zero_and_pole_excluded",
+        "unit_window_includes_upper_endpoint",
+        "unit_window_excludes_lower_endpoint",
+        "unit_window_excludes_negative_ordinate",
+        "singleton_window_counts",
+        "two_zero_window_counts",
+        "singleton_critical_line_count",
+        "singleton_simple_critical_line_count",
+        "modulus_one_unit_window_counts",
+        "montgomery_taylor_reciprocal"
+      ],
+      "sha256": "37838bca665f21f23c40b44192632519348cb3f612f49f75dc1068e78f2edcfd"
+    }
+  ]
+}

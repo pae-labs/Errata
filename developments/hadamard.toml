@@ -1,0 +1,83 @@
+upstream = "openai-math"
+
+[claim]
+source = "The circulant Hadamard conjecture (OpenAI, September 23, 2026), introduction"
+manuscript = "preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf"
+reading = """
+A real Hadamard matrix of order n is a matrix with entries in {-1, 1} and
+H Hᵀ = n I. It is circulant if H i j = h ((j - i) mod n) for some signs h, so
+that every row is a cyclic shift of the first."""
+
+[solution]
+module = "OAI.LinearAlgebra.CirculantHadamard.Main"
+declaration = "OAI.CirculantHadamard.exists_iff_order_one_or_four"
+comparator_config = "ComparatorChallenges/CirculantHadamard.json"
+
+[evidence]
+file = "stage0/Hadamard.lean"
+namespace = "Refuto.Stage0.Hadamard"
+imports = ["OAI.LinearAlgebra.CirculantHadamard.Model"]
+match = [
+  "H4_eq_literal", "H4_isCirculant", "H4_gram", "H4_isSignHadamard",
+  "exists_order_four", "order_two_offdiag_gram", "not_exists_order_two",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["OAI/LinearAlgebra/CirculantHadamard/Model.lean"]
+
+[[mutation.edit]]
+id = "sign-only-plus-one"
+sed = 's/  x = 1 ∨ x = -1/  x = 1/'
+instance_false = true
+reason = "the order-four matrix has an entry -1"
+instance = "H4_isSignHadamard"
+proof = "stage0/mutants/hadamard/sign-only-plus-one.lean"
+
+[[mutation.edit]]
+id = "no-sign-condition"
+sed = 's/  (∀ i j, IsSign (H i j)) ∧/  True ∧/'
+instance_false = true
+reason = "√2·I becomes a circulant Hadamard matrix of order two"
+instance = "not_exists_order_two"
+proof = "stage0/mutants/hadamard/no-sign-condition.lean"
+
+[[mutation.edit]]
+id = "gram-identity"
+sed = 's/H \* H.transpose = (n : ℝ) • (1 : RealMatrix n)/H * H.transpose = (1 : RealMatrix n)/'
+instance_false = true
+reason = "the Gram matrix of the order-four matrix is 4I"
+instance = "H4_isSignHadamard"
+proof = "stage0/mutants/hadamard/gram-identity.lean"
+
+[[mutation.edit]]
+id = "no-transpose"
+sed = 's/H \* H.transpose = /H * H = /'
+instance_false = true
+reason = "the square of the order-four matrix is not 4I"
+instance = "H4_isSignHadamard"
+proof = "stage0/mutants/hadamard/no-transpose.lean"
+
+[[mutation.edit]]
+id = "index-sum"
+sed = 's/H i j = h (j - i)/H i j = h (j + i)/'
+instance_false = true
+reason = "the order-four matrix is not symmetric"
+instance = "H4_isCirculant"
+proof = "stage0/mutants/hadamard/index-sum.lean"
+
+[[mutation.edit]]
+id = "index-reversed"
+sed = 's/H i j = h (j - i)/H i j = h (i - j)/'
+instance_false = false
+reason = "equivalent to the original definition; only the proofs stop applying"
+
+[[mutation.edit]]
+id = "no-circulant-condition"
+sed = 's/IsCirculant H ∧ IsSignHadamard H/IsSignHadamard H/'
+instance_false = true
+reason = "a Hadamard matrix of order two exists"
+instance = "not_exists_order_two"
+proof = "stage0/mutants/hadamard/no-circulant-condition.lean"

@@ -1,0 +1,126 @@
+upstream = "openai-math"
+
+[claim]
+source = "A proof of Seymour's second neighborhood conjecture (OpenAI, September 23, 2026), introduction"
+manuscript = "preprints/A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026/paper.pdf"
+reading = """
+For a vertex v of an oriented graph (no loops, no pair of opposite arcs),
+N₁⁺(v) = {u : v → u} and N₂⁺(v) = {w ∉ {v} ∪ N₁⁺(v) : v → u → w for some u},
+the vertices at directed distance exactly two, each counted once."""
+
+[solution]
+module = "OAI.Combinatorics.SecondNeighborhood.Main"
+declaration = "OAI.SeymourSecondNeighborhood.exists_goodVertex"
+comparator_config = "ComparatorChallenges/SeymourSecondNeighborhood.json"
+
+[evidence]
+file = "stage0/Seymour.lean"
+namespace = "Refuto.Stage0.Seymour"
+imports = ["OAI.Combinatorics.SecondNeighborhood.Model"]
+match = [
+  "single_isOriented", "single_first", "single_second",
+  "cycle3_isOriented", "cycle3_first_zero", "cycle3_second_zero", "cycle3_good_zero",
+  "trans3_isOriented", "trans3_first_zero", "trans3_second_zero",
+  "trans3_not_good_zero", "trans3_good_two", "trans3_second_two",
+  "arc01_second_zero", "path3_not_good_one",
+  "loop_not_isOriented", "twoCycle_not_isOriented",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["OAI/Combinatorics/SecondNeighborhood/Model.lean"]
+
+[[mutation.edit]]
+id = "loops-allowed"
+sed = 's/  loopless : ∀ v, ¬ r v v/  loopless : ∀ v, r v v → r v v/'
+instance_false = false
+reason = "equivalent: a loop is its own opposite arc, so the asymmetric field already forbids loops and the loopless field is redundant; only the proof of loop_not_isOriented, which uses the edited field, stops applying"
+instance = "loop_not_isOriented"
+proof = "stage0/mutants/seymour/loops-allowed.lean"
+
+[[mutation.edit]]
+id = "two-cycles-allowed"
+sed = 's/  asymmetric : ∀ {u v}, r u v → ¬ r v u/  asymmetric : ∀ {u v}, r u v → r u v/'
+instance_false = true
+reason = "a relation with a pair of opposite arcs now counts as oriented"
+instance = "twoCycle_not_isOriented"
+proof = "stage0/mutants/seymour/two-cycles-allowed.lean"
+
+[[mutation.edit]]
+id = "in-neighbors"
+sed = 's/exact Finset.univ.filter (r v)/exact Finset.univ.filter (fun w => r w v)/'
+instance_false = true
+reason = "in the directed triangle the first neighborhood of 0 becomes {2}"
+instance = "cycle3_first_zero"
+proof = "stage0/mutants/seymour/in-neighbors.lean"
+
+[[mutation.edit]]
+id = "second-may-be-self"
+sed = 's/    w ≠ v ∧ ¬ r v w ∧ ∃ u, r v u ∧ r u w)/    ¬ r v w ∧ ∃ u, r v u ∧ r u w)/'
+instance_false = false
+reason = "equivalent to the original definition for oriented graphs"
+
+[[mutation.edit]]
+id = "second-may-be-first"
+sed = 's/    w ≠ v ∧ ¬ r v w ∧ ∃ u, r v u ∧ r u w)/    w ≠ v ∧ ∃ u, r v u ∧ r u w)/'
+instance_false = true
+reason = "in the transitive triangle 2 enters the second neighborhood of 0"
+instance = "trans3_second_zero"
+proof = "stage0/mutants/seymour/second-may-be-first.lean"
+
+[[mutation.edit]]
+id = "second-any-predecessor"
+sed = 's/    w ≠ v ∧ ¬ r v w ∧ ∃ u, r v u ∧ r u w)/    w ≠ v ∧ ¬ r v w ∧ ∃ u, r u w)/'
+instance_false = true
+reason = "the sink of the transitive triangle gets a nonempty second neighborhood"
+instance = "trans3_second_two"
+proof = "stage0/mutants/seymour/second-any-predecessor.lean"
+
+[[mutation.edit]]
+id = "good-strict"
+sed = 's/(firstNeighbors r v).card ≤ (secondNeighbors r v).card/(firstNeighbors r v).card < (secondNeighbors r v).card/'
+instance_false = true
+reason = "in the directed triangle both neighborhoods of 0 have one element"
+instance = "cycle3_good_zero"
+proof = "stage0/mutants/seymour/good-strict.lean"
+
+[[mutation.edit]]
+id = "good-reversed"
+sed = 's/(firstNeighbors r v).card ≤ (secondNeighbors r v).card/(secondNeighbors r v).card ≤ (firstNeighbors r v).card/'
+instance_false = true
+reason = "the source of the transitive triangle becomes a good vertex"
+instance = "trans3_not_good_zero"
+proof = "stage0/mutants/seymour/good-reversed.lean"
+
+# The near-miss test: drop one field of the structure the target theorem
+# takes as a hypothesis, recompile the upstream proof with it gone, and list
+# the declarations that stop checking. `judgement` and `reason` are made by
+# hand: is the target theorem false for the wider class (`refuted`), is the
+# class the same (`same-class`), or does the theorem hold for the wider class
+# (`holds`)? The proof file backs the first two in Lean, against the edited
+# definitions: it refutes the target statement, or derives the dropped field
+# from `hypothesis`. For `holds` the upstream proof itself is the evidence.
+[nearmiss]
+file = "OAI/Combinatorics/SecondNeighborhood/Model.lean"
+namespace = "OAI.SeymourSecondNeighborhood"
+binders = "{V : Type} (r : V → V → Prop)"
+hypothesis = "OAI.SeymourSecondNeighborhood.IsOriented r"
+options = ["autoImplicit false"]
+
+[[nearmiss.drop]]
+id = "loopless"
+field = "loopless"
+sed = '/^  loopless : ∀ v, ¬ r v v$/d'
+judgement = "same-class"
+reason = "a loop is its own opposite arc, so `asymmetric` already rules it out: the wider class is the same class"
+proof = "stage0/nearmiss/seymour/loopless.lean"
+
+[[nearmiss.drop]]
+id = "asymmetric"
+field = "asymmetric"
+sed = '/^  asymmetric : ∀ {u v}, r u v → ¬ r v u$/d'
+judgement = "refuted"
+reason = "two vertices joined in both directions have no loop, and neither has a second neighbor while each has a first one"
+proof = "stage0/nearmiss/seymour/asymmetric.lean"

@@ -1,0 +1,161 @@
+{
+  "suite_id": "v1-claude-blind-56",
+  "description": "Frozen blind reference suite authored from manuscript prose and target signatures alone.",
+  "evaluation_claim_count": 56,
+  "calibration_claim_count": 7,
+  "entries": [
+    {
+      "development": "seymour",
+      "split": "calibration",
+      "file": "references/v1-claude-blind-56/seymour.lean",
+      "claim_count": 4,
+      "claims": [
+        "oriented_agrees",
+        "first_agrees",
+        "second_agrees",
+        "good_agrees"
+      ],
+      "sha256": "bd352030c8fe0cf9da2640515bf607da0f6a059f9ea95d5ca8e33c7453b93ee3"
+    },
+    {
+      "development": "two-degenerate",
+      "split": "calibration",
+      "file": "references/v1-claude-blind-56/two-degenerate.lean",
+      "claim_count": 3,
+      "claims": [
+        "inside_agrees",
+        "degenerate_agrees",
+        "two_degenerate_agrees"
+      ],
+      "sha256": "b86906fd985a81afdfb660e48b406e9238ea9b89b753edcd6e8deb9c66d513c1"
+    },
+    {
+      "development": "egyptian",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/egyptian.lean",
+      "claim_count": 11,
+      "claims": [
+        "five_sixths_length_agrees",
+        "five_sixths_witness_agrees",
+        "denominator_four_max_agrees",
+        "singleton_one_tuple_agrees",
+        "no_two_term_one_agrees",
+        "three_term_tuple_agrees",
+        "three_term_count_agrees",
+        "largest_marker_padding_agrees",
+        "seven_marker_length_agrees",
+        "three_term_markers_agree",
+        "first_missing_at_three_agrees"
+      ],
+      "sha256": "01a63161b6c109814295a0418a33ebf7989fc7cea366e7b4fe917eec65dd8e49"
+    },
+    {
+      "development": "hadamard",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/hadamard.lean",
+      "claim_count": 10,
+      "claims": [
+        "order_four_circulant_agrees",
+        "order_four_hadamard_agrees",
+        "order_two_hadamard_agrees",
+        "order_two_matrix_not_circulant",
+        "all_ones_not_hadamard",
+        "scaled_identity_not_sign_hadamard",
+        "order_one_exists",
+        "order_two_does_not_exist",
+        "order_three_does_not_exist",
+        "order_four_exists"
+      ],
+      "sha256": "62639d03e056725e5cdeb8d2b7fa8b81fc002e9cc282551ce0f4087d5c80d3d8"
+    },
+    {
+      "development": "jacobsthal",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/jacobsthal.lean",
+      "claim_count": 5,
+      "claims": [
+        "one_prime_upper_agrees",
+        "one_prime_lower_agrees",
+        "two_prime_upper_agrees",
+        "two_prime_lower_agrees",
+        "three_prime_lower_agrees"
+      ],
+      "sha256": "d660561ce5e26cd7801fb6cace6c66b2756b750ab7a9ae6d03a898f0ba1f00dc"
+    },
+    {
+      "development": "non-sofic",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/non-sofic.lean",
+      "claim_count": 5,
+      "claims": [
+        "normalized_disagreements_agree",
+        "exact_model_agrees",
+        "separation_boundary_agrees",
+        "multiplication_boundary_agrees",
+        "two_group_sofic_agrees"
+      ],
+      "sha256": "e32747490dde1dfcb340024424bacfd7e3288cbed8df59c702805ccdd6ef6d3a"
+    },
+    {
+      "development": "ramsey",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/ramsey.lean",
+      "claim_count": 5,
+      "claims": [
+        "triangle_free_agrees",
+        "zero_colour_forcing_agrees",
+        "one_colour_forcing_agrees",
+        "two_colour_threshold_agrees",
+        "base_ramsey_numbers_agree"
+      ],
+      "sha256": "7144e294818d42d29beed8b9e5ea43181b50197924a96a1f4423d72352d98143"
+    },
+    {
+      "development": "van-der-waerden",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/van-der-waerden.lean",
+      "claim_count": 8,
+      "claims": [
+        "pair_does_not_read_third_term",
+        "length_eight_prefix_avoids_triples",
+        "length_nine_prefix_has_triple",
+        "length_nine_forces_a_triple",
+        "two_colour_triple_threshold_agrees",
+        "one_term_threshold_agrees",
+        "two_term_threshold_agrees",
+        "one_colour_threshold_agrees"
+      ],
+      "sha256": "ffe81e06ccabee5f1f9cef798e67830e598f2657f22eba451faaaeaf12bc5cfa"
+    },
+    {
+      "development": "vp-vnp",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/vp-vnp.lean",
+      "claim_count": 7,
+      "claims": [
+        "permanent_two",
+        "hamiltonian_two",
+        "hamiltonian_three",
+        "no_gate_cannot_output_constant",
+        "square_needs_two_gates",
+        "sum_needs_three_gates",
+        "vp_in_vnp"
+      ],
+      "sha256": "d2a01edfe18874938193b612076d5f8cfae10a598d87db28f050c4741c458514"
+    },
+    {
+      "development": "zeta23",
+      "split": "evaluation",
+      "file": "references/v1-claude-blind-56/zeta23.lean",
+      "claim_count": 5,
+      "claims": [
+        "window_endpoints",
+        "negative_ordinate_excluded",
+        "singleton_counts",
+        "montgomery_taylor_reciprocal",
+        "montgomery_taylor_proportion"
+      ],
+      "sha256": "5c2f506b07ec354de875d6f76f416c57a489e78ab8029afec9d043c1898debfc"
+    }
+  ]
+}

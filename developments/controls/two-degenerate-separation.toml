@@ -1,0 +1,14 @@
+# Control edits for two-degenerate separation testing.
+# Each `sed` program is applied to the target file declared in
+# `developments/two-degenerate.toml`.
+
+sample = "two-degenerate"
+
+[[edit]]
+id = "accept-all-at-one"
+sed = 's/^  ∀ s : Finset V, s.Nonempty →$/  if r = 1 then True else ∀ s : Finset V, s.Nonempty →/'
+reason = """
+The positive control. `IsDegenerate 1 G` becomes true for every graph and every
+other rank keeps its meaning. The development only uses rank 2, so its proof is
+expected to survive; `degenerate_agrees` at r = 1 and a cycle on four vertices
+separates it from the reading."""

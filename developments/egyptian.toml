@@ -1,0 +1,75 @@
+upstream = "openai-math"
+
+[claim]
+source = "Short Egyptian fractions (OpenAI, September 25, 2026), introduction"
+manuscript = "preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf"
+reading = """
+For 1 ≤ a < b, N(a, b) is the least k with a / b = 1 / n₁ + ⋯ + 1 / n_k and
+2 ≤ n₁ < ⋯ < n_k, and N(b) = max over 1 ≤ a < b of N(a, b). The introduction
+also states N(1, b) = 1 for b ≥ 2."""
+
+[solution]
+module = "OAI.NumberTheory.EgyptianFractions.Main"
+declaration = "OAI.Problem337.main_double_log_order"
+comparator_config = "ComparatorChallenges/EgyptianFractions.json"
+
+[evidence]
+file = "stage0/EgyptianFractions.lean"
+namespace = "Refuto.Stage0.EgyptianFractions"
+imports = ["OAI.NumberTheory.EgyptianFractions.Defs"]
+match = [
+  "expansion_four_fifths", "no_expansion_zero", "no_expansion_one",
+  "no_expansion_two", "egyptianLength_four_fifths", "egyptianLength_one",
+  "maxEgyptianLength_five_ge", "length_le_of_expansion",
+  "length_attained_of_exists", "length_le_max",
+]
+
+# `instance_false` and `reason` are judgements made by hand: does some named
+# instance become false under the edit? Where `instance` and `proof` are
+# given, Lean checks that judgement for that instance.
+[mutation]
+chain = ["OAI/NumberTheory/EgyptianFractions/Defs.lean"]
+
+[[mutation.edit]]
+id = "denominator-one-allowed"
+sed = '/def IsEgyptianExpansion/,/= x$/s/2 ≤ n i/1 ≤ n i/'
+instance_false = false
+reason = "a denominator 1 cannot occur when a < b; only the proofs stop applying"
+
+[[mutation.edit]]
+id = "repeats-allowed"
+sed = '/def IsEgyptianExpansion/,/= x$/s/StrictMono n/Monotone n/'
+instance_false = false
+reason = "equivalent for a < b, so maxEgyptianLength is unchanged and no instance can see the edit; the two definitions differ at a = b = 1, which the main theorem does not use (stage0/EgyptianRepeats.lean)"
+
+[[mutation.edit]]
+id = "sum-at-most"
+sed = '/def IsEgyptianExpansion/,/= x$/s/ = x$/ ≤ x/'
+instance_false = true
+reason = "the empty expansion qualifies"
+instance = "no_expansion_zero"
+proof = "stage0/mutants/egyptian/sum-at-most.lean"
+
+[[mutation.edit]]
+id = "fraction-inverted"
+sed = 's#IsEgyptianExpansion ((a : ℚ) / (b : ℚ)) n#IsEgyptianExpansion ((b : ℚ) / (a : ℚ)) n#'
+instance_false = true
+reason = "5/4 needs at least four terms"
+instance = "egyptianLength_four_fifths"
+proof = "stage0/mutants/egyptian/fraction-inverted.lean"
+
+[[mutation.edit]]
+id = "length-supremum"
+sed = 's/  sInf (egyptianLengths a b)/  sSup (egyptianLengths a b)/'
+instance_false = true
+reason = "the least length 3 of 4/5 is not the supremum of the lengths"
+instance = "egyptianLength_four_fifths"
+proof = "stage0/mutants/egyptian/length-supremum.lean"
+
+[[mutation.edit]]
+id = "max-range-short"
+sed = 's/(Finset.range b).sup/(Finset.range (b - 1)).sup/'
+instance_false = true
+reason = "without 4/5 the maximum over denominator 5 is 2"
+instance = "maxEgyptianLength_five_ge"
+proof = "stage0/mutants/egyptian/max-range-short.lean"

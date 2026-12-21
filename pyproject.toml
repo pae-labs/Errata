@@ -1,0 +1,44 @@
+[project]
+name = "errata"
+version = "1.0.0"
+description = "Errata: Seeded-mutation benchmark of 100 planted research-definition edits and 10 unedited controls across 10 proved Lean 4 developments"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10",
+    "typer>=0.15",
+]
+
+[project.scripts]
+errata = "errata.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14",
+    "pytest>=8.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/errata"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"LICENSE" = "errata/_bundled_data/LICENSE"
+"NOTICE" = "errata/_bundled_data/NOTICE"
+"upstreams.toml" = "errata/_bundled_data/upstreams.toml"
+"selection.json" = "errata/_bundled_data/selection.json"
+"SHA256SUMS" = "errata/_bundled_data/SHA256SUMS"
+"developments" = "errata/_bundled_data/developments"
+"snapshots" = "errata/_bundled_data/snapshots"
+"witnesses" = "errata/_bundled_data/witnesses"
+"references" = "errata/_bundled_data/references"
+
+[tool.mypy]
+strict = true
+files = ["src/errata", "tests"]
+plugins = ["pydantic.mypy"]

@@ -1,0 +1,158 @@
+{
+  "suite_id": "v2-claude-universal",
+  "description": "Blind v2 reference suite authored by claude-opus-5-5 (Claude Code 2.1.332) under the universal / structural / asymptotic transcription prompt from the manuscript reading and the original target file alone.",
+  "evaluation_claim_count": 78,
+  "calibration_claim_count": 0,
+  "entries": [
+    {
+      "development": "egyptian",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/egyptian.lean",
+      "claim_count": 10,
+      "claims": [
+        "egyptianLength_one_eq_one",
+        "egyptianLength_eq_one_iff_dvd",
+        "zero_not_mem_egyptianLengths",
+        "two_le_of_mem_egyptianLengths_of_not_dvd",
+        "egyptianLength_mul_left",
+        "egyptianLength_le_maxEgyptianLength",
+        "one_le_maxEgyptianLength",
+        "D_eq_empty_of_le_two",
+        "two_mem_D_of_three_le",
+        "two_le_v_of_nonempty"
+      ],
+      "sha256": "ad8d238f145b0ea65f28a0a84ab59da734375adcd24ed79885da2013cbc4355a"
+    },
+    {
+      "development": "hadamard",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/hadamard.lean",
+      "claim_count": 10,
+      "claims": [
+        "isSign_real_iff_sq_eq_one",
+        "isCirculant_iff_shift_invariant",
+        "isCirculant_transpose",
+        "isSignHadamard_neg",
+        "isSignHadamard_transpose",
+        "not_exists_of_odd",
+        "exists_sq_of_exists",
+        "exists_four_mul_sq_of_exists",
+        "H4_circulant_hadamard",
+        "exists_one_and_four"
+      ],
+      "sha256": "8056f6a803b656d5f2b67e95ffce9afea2c1e52dfdcde324b71c0422d0f9eb96"
+    },
+    {
+      "development": "jacobsthal",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/jacobsthal.lean",
+      "claim_count": 9,
+      "claims": [
+        "isJacobsthalBound_mono_right",
+        "isJacobsthalBound_anti_left",
+        "isJacobsthalBound_zero_iff",
+        "not_isJacobsthalBound_zero",
+        "isJacobsthalBound_one_iff",
+        "four_le_of_isJacobsthalBound",
+        "six_le_of_isJacobsthalBound",
+        "succ_le_of_isJacobsthalBound",
+        "jacobsthalQuadratic_of_sq_bound"
+      ],
+      "sha256": "2d7b202f076806996dc5f22bec5e67e26e36bc42c563cfd633ed3994296c88a0"
+    },
+    {
+      "development": "non-sofic",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/non-sofic.lean",
+      "claim_count": 9,
+      "claims": [
+        "normalizedHamming_eq_card_filter",
+        "normalizedHamming_mem_Icc",
+        "normalizedHamming_eq_zero_iff",
+        "normalizedHamming_symm_triangle",
+        "normalizedHamming_bi_invariant",
+        "goodOn_mono",
+        "sofic_of_subsingleton",
+        "sofic_exists_model_action_ne_one",
+        "goodOn_singleton_moves_half"
+      ],
+      "sha256": "a0f358bb8426d244fbf2225c5876605fed32a1c2d4e2e2145f0dd5cbae80c529"
+    },
+    {
+      "development": "ramsey",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/ramsey.lean",
+      "claim_count": 10,
+      "claims": [
+        "forces_mono_vertices",
+        "forces_anti_colours",
+        "forces_zero_colours_iff",
+        "forces_one_colour_iff",
+        "forces_two_colours_iff",
+        "not_forces_below_triangleRamseyNumber",
+        "forces_at_triangleRamseyNumber",
+        "two_pow_lt_triangleRamseyNumber",
+        "triangleRamseyNumber_doubling",
+        "triangleRamseyNumber_le_three_mul_factorial"
+      ],
+      "sha256": "64abb86eb58736940f4efa40c504691609b22f30dded6b1cd3078e521e333025"
+    },
+    {
+      "development": "van-der-waerden",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/van-der-waerden.lean",
+      "claim_count": 10,
+      "claims": [
+        "isRamsey_mono_length",
+        "isRamsey_mono_terms",
+        "isRamsey_mono_colours",
+        "isRamsey_equiv_invariant",
+        "isRamsey_one_colour_iff",
+        "W_one_colour",
+        "W_one_term",
+        "W_two_terms",
+        "isRamsey_lower_bound",
+        "W_le_of_isRamsey"
+      ],
+      "sha256": "c8114b4d290bee5bf84854a5432f19583eefeb4bc1ebc0c6d6bdb8caf73227bb"
+    },
+    {
+      "development": "vp-vnp",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/vp-vnp.lean",
+      "claim_count": 10,
+      "claims": [
+        "computes_mono",
+        "not_computes_zero_gates",
+        "computes_X_pow_two_pow",
+        "computes_add",
+        "perm_totalDegree_le",
+        "hc_totalDegree_le",
+        "zeroFamily_mem_VP",
+        "wideFamily_not_mem_VP",
+        "powFamily_not_mem_VP",
+        "VP_subset_VNP"
+      ],
+      "sha256": "684b4160ff10c3e1d0bd7785a4ba7dafb057eebb3856ce81e9022946c7601683"
+    },
+    {
+      "development": "zeta23",
+      "split": "evaluation",
+      "file": "references/v2-claude-universal/zeta23.lean",
+      "claim_count": 10,
+      "claims": [
+        "zerosIn_eq_empty_of_le",
+        "counts_vanish_of_le",
+        "mem_zerosIn_iff",
+        "zerosIn_mono",
+        "zerosIn_split",
+        "trivial_zero_not_mem",
+        "N0simple_le_N0star_le_Ndist",
+        "Ndist_le_Ncount",
+        "zeroMult_eq_zero_of_ne_zero",
+        "cMT_inv_closed_form_and_bounds"
+      ],
+      "sha256": "e9a44e0caca8880ed3754eac014b0787dca3752c6827be76b75018191de4d9d0"
+    }
+  ]
+}
