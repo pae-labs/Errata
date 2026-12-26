@@ -197,7 +197,7 @@ def compute_checksums(root: Path) -> list[tuple[str, str]]:
         p = root / single
         if p.is_file():
             targets.append(p)
-    for folder in ("developments", "snapshots", "witnesses", "references"):
+    for folder in ("developments", "snapshots", "stage0", "witnesses", "references"):
         base = root / folder
         if base.is_dir():
             for path in sorted(base.rglob("*")):
@@ -261,6 +261,13 @@ def verify_dataset(root: Path) -> VerifyReport:
             errors.append(f"Snapshot SHA256 mismatch for {dev.name}: {dev.snapshot_file}")
         if not (root / dev.manifest_file).is_file():
             errors.append(f"Missing development manifest: {dev.manifest_file}")
+        else:
+            manifest_raw = tomllib.loads((root / dev.manifest_file).read_text(encoding="utf-8"))
+            evidence_table = manifest_raw.get("evidence")
+            if isinstance(evidence_table, dict) and isinstance(evidence_table.get("file"), str):
+                ev_rel = evidence_table["file"]
+                if not (root / ev_rel).is_file():
+                    errors.append(f"Missing evidence file for {dev.name}: {ev_rel}")
 
     # 3. Verify every item's sed mutation and witness
     sed_verified = 0
