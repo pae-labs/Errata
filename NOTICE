@@ -8,6 +8,14 @@ reference specifications derived from the following upstream repositories:
 - openai/ten-proofs (commit 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6)
 - anthropics/formal-math (commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5)
 
+This product also includes 10 pinned Stage 0 Lean 4 evidence/helper modules
+under `stage0/` (`EgyptianFractions.lean`, `Hadamard.lean`, `Jacobsthal.lean`,
+`NonSofic.lean`, `Ramsey.lean`, `Seymour.lean`, `TwoDegenerate.lean`,
+`VanDerWaerden.lean`, `VpVnp.lean`, `Zeta23.lean`), byte-identical to
+`pae-labs/Refuto` (internal freeze commit `8d6d290`, Copyright 2026 PAE Labs,
+originally released under the MIT License and included here under the Apache
+License, Version 2.0).
+
 ---
 Upstream notices for snapshots derived from anthropics/formal-math:
 

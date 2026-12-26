@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -93,6 +94,8 @@ def test_blind_review_packet_has_zero_leakage(tmp_path: Path) -> None:
     assert "stratified-unedited-control" not in packet_text
     assert "witness_file" not in packet_text
     assert "no textual change" not in packet_text
+    assert "Refuto.Stage0." not in packet_text
+    assert "stage0/" not in packet_text
     for row in key_rows:
         assert row["edit_id"] not in packet_text
     for card in packet.cards:
@@ -105,6 +108,8 @@ def test_blind_review_packet_has_zero_leakage(tmp_path: Path) -> None:
     html_text = render_interactive_html(packet)
     assert "--paper-bg: #fdfcf9;" in html_text
     assert "Export Audit JSON" in html_text
+    assert "Refuto.Stage0." not in html_text
+    assert "stage0/" not in html_text
 
 
 def test_cli_smoke() -> None:
@@ -132,3 +137,52 @@ def test_single_item_blind_review() -> None:
     assert "zeta23" not in packet.packet_id
     assert packet.cards[0].card_id == "CARD-001"
     assert key[0]["edit_id"] == "zeta23/window-right-open"
+
+
+def test_stage0_evidence_files_bundled_and_linked() -> None:
+    root = resolve_data_dir()
+    sel = load_selection(root)
+    sums_paths = {
+        line.split("  ", maxsplit=1)[1]
+        for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
+    lean_items = [it for it in sel.items if it.witness_kind == "lean-closed"]
+    assert len(lean_items) == 65
+    polarity_counts = {True: 0, False: 0}
+    for dev in sel.developments:
+        manifest = tomllib.loads((root / dev.manifest_file).read_text(encoding="utf-8"))
+        ev_file = str(manifest["evidence"]["file"])
+        assert ev_file.startswith("stage0/")
+        assert (root / ev_file).is_file(), f"Missing bundled evidence file: {ev_file}"
+        assert ev_file in sums_paths, f"Evidence file missing from SHA256SUMS: {ev_file}"
+        edits_by_id = {str(e["id"]): e for e in manifest["mutation"]["edit"]}
+        for it in lean_items:
+            if it.development != dev.name:
+                continue
+            short_id = it.edit_id.split("/", maxsplit=1)[1]
+            edit = edits_by_id[short_id]
+            assert isinstance(edit.get("instance"), str) and edit["instance"]
+            assert isinstance(edit.get("proof"), str) and edit["proof"]
+            polarity_counts[bool(edit["instance_false"])] += 1
+    assert polarity_counts == {True: 60, False: 5}
+
+
+def test_replay_script_spec_export(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    root = resolve_data_dir()
+    out_spec = tmp_path / "witness-spec.json"
+    proc = subprocess.run(
+        [sys.executable, str(root / "scripts" / "replay_witnesses.py"), "spec", "--out", str(out_spec)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Wrote 65 witness specs" in proc.stdout
+    data = json.loads(out_spec.read_text(encoding="utf-8"))
+    assert data["witness_count"] == 65
+    assert data["falsification_count"] == 60
+    assert data["preservation_count"] == 5
+    assert len(data["witnesses"]) == 65
